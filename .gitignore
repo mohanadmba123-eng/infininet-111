@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# env files (Never commit these!)
+.env
+.env.local
+.env.development
+.env.production
+
+# build outputs
+frontend/build
+backend/dist
+backend/build
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editors
+.vscode/*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# misc
+*.log
