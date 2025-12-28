@@ -1,17 +1,20 @@
-// src/components/ClientDashboard.jsx
+// src/pages/ClientPage.jsx
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const ClientDashboard = () => {
+const ClientPage = () => {
   const [user, setUser] = useState(null);
   const [subscription, setSubscription] = useState(null);
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     const loadProfile = async () => {
       const token = localStorage.getItem('token');
       if (!token) {
-        window.location.href = '/';
+        navigate('/');
         return;
       }
 
@@ -28,7 +31,7 @@ const ClientDashboard = () => {
       } catch (err) {
         alert('❌ فشل في تحميل البيانات');
         localStorage.removeItem('token');
-        window.location.href = '/';
+        navigate('/');
       } finally {
         setLoading(false);
       }
@@ -48,12 +51,12 @@ const ClientDashboard = () => {
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
         <style>
           body { font-family: 'Tajawal', sans-serif; margin: 20mm; line-height: 1.6; }
-          .header { text-align: center; border-bottom: 2px solid #1e40af; padding-bottom: 15px; margin-bottom: 20px; }
-          .header h1 { color: #1e40af; margin: 0; font-weight: bold; }
+          .header { text-align: center; border-bottom: 2px solid #0ea5e9; padding-bottom: 15px; margin-bottom: 20px; }
+          .header h1 { color: #0ea5e9; margin: 0; font-weight: bold; }
           .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
           table { width: 100%; border-collapse: collapse; margin: 20px 0; }
           th, td { padding: 10px; border: 1px solid #94a3b8; text-align: right; }
-          th { background-color: #1e40af; color: white; }
+          th { background-color: #0ea5e9; color: white; }
           .footer { margin-top: 30px; padding-top: 15px; border-top: 1px dashed #94a3b8; font-size: 0.9em; }
         </style>
       </head>
@@ -61,7 +64,7 @@ const ClientDashboard = () => {
         <div class="header">
           <h1>INFININET</h1>
           <p>مزود خدمة واي فاي خارجي</p>
-          <p>دمشق، سوريا | هاتف: +963 9XX XXX XXX</p>
+          <p>دمشق، سوريا | واتساب: <span class="font-mono">011 223 4130</span></p>
         </div>
         <div class="grid">
           <div>
@@ -85,7 +88,7 @@ const ClientDashboard = () => {
           </thead>
           <tbody>
             <tr>
-              <td>باقة الإنترنت - ${subscription?.speed || 4} ميغابت/ثانية</td>
+              <td>باقة الإنترنت - ${subscription?.speed || 4} م.ب.ت</td>
               <td style="text-align:center">1 شهر</td>
               <td style="text-align:center">${subscription?.price || '250,000 ل.س'}</td>
               <td style="text-align:center">${invoice.amount}</td>
@@ -103,7 +106,7 @@ const ClientDashboard = () => {
           <ul>
             <li>الدفع خلال 7 أيام من تاريخ الاستحقاق (${new Date(invoice.dueDate).toLocaleDateString('ar-SA')})</li>
             <li>في حال التأخير، سيتم تعليق الخدمة تلقائيًا</li>
-            <li>للاستفسار: عبر واتساب الدعم</li>
+            <li>للاستفسار: <span class="font-mono">011 223 4130</span></li>
           </ul>
         </div>
         <div style="margin-top: 40px; text-align: center; font-size: 0.8em; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px;">
@@ -132,7 +135,7 @@ const ClientDashboard = () => {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-cyan-600 border-t-transparent"></div>
           <p className="mt-2 text-gray-600">جارٍ تحميل بيانات حسابك...</p>
         </div>
       </div>
@@ -142,10 +145,10 @@ const ClientDashboard = () => {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* شريط علوي */}
-      <header className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-lg">
+      <header className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white shadow-lg">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center space-x-3 space-x-reverse">
-            <div className="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl">I</div>
+            <div className="bg-white text-cyan-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl">I</div>
             <h1 className="text-xl font-bold tracking-wide">INFININET</h1>
           </div>
           <div className="flex items-center space-x-4 space-x-reverse text-sm">
@@ -154,7 +157,7 @@ const ClientDashboard = () => {
               onClick={() => {
                 localStorage.removeItem('token');
                 localStorage.removeItem('user');
-                window.location.href = '/';
+                navigate('/');
               }}
               className="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg transition flex items-center space-x-1 space-x-reverse"
             >
@@ -171,9 +174,9 @@ const ClientDashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* الشريط الجانبي */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-2xl shadow-lg p-5 sticky top-6 border border-gray-100">
+            <div className="bg-white rounded-2xl shadow-lg p-5 sticky top-6 border border-cyan-100">
               <div className="text-center mb-6">
-                <div className="mx-auto bg-gradient-to-br from-blue-500 to-indigo-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold">
+                <div className="mx-auto bg-gradient-to-br from-cyan-500 to-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold">
                   {user?.name?.charAt(0) || 'ع'}
                 </div>
                 <h3 className="font-bold text-gray-800 mt-3 text-lg">{user?.name}</h3>
@@ -182,7 +185,7 @@ const ClientDashboard = () => {
               </div>
               
               <nav className="space-y-1">
-                <button type="button" className="block w-full text-left bg-blue-50 text-blue-700 px-4 py-3 rounded-xl font-medium flex items-center space-x-2 space-x-reverse">
+                <button type="button" className="block w-full text-left bg-cyan-50 text-cyan-700 px-4 py-3 rounded-xl font-medium flex items-center space-x-2 space-x-reverse">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                   </svg>
@@ -206,13 +209,22 @@ const ClientDashboard = () => {
                   </svg>
                   الدعم الفني
                 </button>
+                <button 
+                  onClick={() => navigate('/sales')}
+                  className="block w-full text-left text-gray-700 hover:bg-cyan-50 px-4 py-3 rounded-xl flex items-center space-x-2 space-x-reverse bg-cyan-100"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  نقاط البيع
+                </button>
               </nav>
 
-              <div className="mt-8 pt-6 border-t border-gray-100">
-                <h4 className="font-medium text-gray-700 mb-3">تواصل معنا</h4>
+              <div className="mt-8 pt-6 border-t border-cyan-100">
+                <h4 className="font-medium text-gray-700 mb-3">اتصل بنا</h4>
                 <div className="flex justify-center space-x-4 space-x-reverse">
-                  <div className="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center">
-                    <span className="text-blue-600 text-sm font-bold">W</span>
+                  <div className="bg-cyan-100 w-10 h-10 rounded-full flex items-center justify-center">
+                    <span className="text-cyan-600 text-sm font-bold">W</span>
                   </div>
                   <div className="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center">
                     <span className="text-green-600 text-sm font-bold">F</span>
@@ -225,7 +237,7 @@ const ClientDashboard = () => {
 
           {/* المحتوى الرئيسي */}
           <div className="lg:col-span-3 space-y-6">
-            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl shadow-xl p-6 text-white">
+            <div className="bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl shadow-xl p-6 text-white">
               <h2 className="text-2xl font-bold mb-4 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -234,17 +246,17 @@ const ClientDashboard = () => {
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-black bg-opacity-20 p-4 rounded-xl">
-                  <p className="text-blue-100 text-sm">الحالة</p>
+                  <p className="text-cyan-200 text-sm">الحالة</p>
                   <p className={`text-xl font-bold ${subscription?.status === 'نشط' ? 'text-green-300' : 'text-yellow-300'}`}>
                     {subscription?.status || '---'}
                   </p>
                 </div>
                 <div className="bg-black bg-opacity-20 p-4 rounded-xl">
-                  <p className="text-blue-100 text-sm">السرعة</p>
+                  <p className="text-cyan-200 text-sm">السرعة</p>
                   <p className="text-xl font-bold">{subscription?.speed || '---'} Mbps</p>
                 </div>
                 <div className="bg-black bg-opacity-20 p-4 rounded-xl">
-                  <p className="text-blue-100 text-sm">التاريخ</p>
+                  <p className="text-cyan-200 text-sm">التاريخ</p>
                   <p className="text-xl font-bold">
                     {subscription?.startDate 
                       ? new Date(subscription.startDate).toLocaleDateString('ar-SA') 
@@ -252,7 +264,7 @@ const ClientDashboard = () => {
                   </p>
                 </div>
                 <div className="bg-black bg-opacity-20 p-4 rounded-xl">
-                  <p className="text-blue-100 text-sm">ينتهي في</p>
+                  <p className="text-cyan-200 text-sm">ينتهي في</p>
                   <p className="text-xl font-bold text-red-200">
                     {subscription?.endDate 
                       ? new Date(subscription.endDate).toLocaleDateString('ar-SA') 
@@ -262,7 +274,7 @@ const ClientDashboard = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+            <div className="bg-white rounded-2xl shadow-lg p-6 border border-cyan-100">
               <div className="flex justify-between items-center mb-5">
                 <h2 className="text-xl font-bold text-gray-800 flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -270,7 +282,7 @@ const ClientDashboard = () => {
                   </svg>
                   الفواتير الأخيرة
                 </h2>
-                <button className="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center">
+                <button className="text-cyan-600 hover:text-cyan-800 text-sm font-medium flex items-center">
                   عرض الكل
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -285,7 +297,7 @@ const ClientDashboard = () => {
                   {invoices.map((inv) => (
                     <div 
                       key={inv.id} 
-                      className="flex justify-between items-center p-4 border border-gray-200 rounded-xl hover:shadow-md transition"
+                      className="flex justify-between items-center p-4 border border-cyan-200 rounded-xl hover:shadow-md transition"
                     >
                       <div>
                         <p className="font-medium text-gray-800">{inv.month}</p>
@@ -293,7 +305,7 @@ const ClientDashboard = () => {
                           الحالة: 
                           <span className={`mr-1 font-medium ${
                             inv.status === 'مدفوع' ? 'text-green-600' : 
-                            inv.status === 'مستحق' ? 'text-blue-600' : 'text-red-600'
+                            inv.status === 'مستحق' ? 'text-cyan-600' : 'text-red-600'
                           }`}>
                             {inv.status}
                           </span>
@@ -303,7 +315,7 @@ const ClientDashboard = () => {
                         <p className="font-bold text-gray-900">{inv.amount}</p>
                         <button 
                           onClick={() => generateInvoicePDF(inv)}
-                          className="mt-2 text-xs bg-green-100 text-green-700 px-3 py-1.5 rounded-lg hover:bg-green-200 font-medium transition flex items-center"
+                          className="mt-2 text-xs bg-cyan-100 text-cyan-700 px-3 py-1.5 rounded-lg hover:bg-cyan-200 font-medium transition flex items-center"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -340,20 +352,20 @@ const ClientDashboard = () => {
                 </div>
               </div>
               
-              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 hover:bg-blue-100 transition">
+              <div className="bg-cyan-50 border border-cyan-200 rounded-2xl p-5 hover:bg-cyan-100 transition">
                 <div className="flex items-start">
-                  <div className="bg-blue-100 p-2 rounded-lg mt-1 ml-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="bg-cyan-100 p-2 rounded-lg mt-1 ml-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-bold text-blue-800 text-lg">📞 دعم فني 24/7</h3>
-                    <p className="text-blue-700 text-sm mt-2 mb-4">
-                      واتساب: <strong className="font-mono">+963 9XX XXX XXX</strong>
+                    <h3 className="font-bold text-cyan-800 text-lg">📞 دعم فني 24/7</h3>
+                    <p className="text-cyan-700 text-sm mt-2 mb-4">
+                      واتساب: <strong className="font-mono">011 223 4130</strong>
                     </p>
                     <button 
-                      onClick={() => window.open('https://wa.me/9639XXXXXXXX', '_blank')}
+                      onClick={() => window.open('https://wa.me/963112234130', '_blank')}
                       className="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-lg font-medium w-full transition shadow"
                     >
                       تواصل عبر واتساب
@@ -366,13 +378,13 @@ const ClientDashboard = () => {
         </div>
       </div>
 
-      {/* التذييل */}
+      {/* التذييل — ✅ QR Codes مكبّرة 300% */}
       <footer className="bg-gray-800 text-white py-8 mt-12">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="mb-6 md:mb-0 text-center md:text-right">
               <div className="flex items-center justify-center md:justify-end space-x-2 space-x-reverse">
-                <div className="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">I</div>
+                <div className="bg-cyan-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">I</div>
                 <span className="font-bold text-xl">INFININET</span>
               </div>
               <p className="text-gray-400 mt-2 text-sm max-w-md">
@@ -382,24 +394,23 @@ const ClientDashboard = () => {
             
             <div className="text-center">
               <p className="text-gray-400 text-sm mb-3">تابعنا عبر رموز الاستجابة السريعة</p>
-              <div className="flex justify-center space-x-4 space-x-reverse">
-                <div className="bg-white p-2 rounded-lg">
+              <div className="flex justify-center space-x-6 space-x-reverse">
+                {/* ✅ QR Codes — مكبّرة 300% (w-48 h-48) */}
+                <div className="bg-white p-4 rounded-xl shadow-lg border-2 border-cyan-200">
                   <img 
                     src="/qrcodes/qr_whatsapp.png" 
                     alt="واتساب الدعم" 
-                    className="w-16 h-16 object-contain"
-                    onError={(e) => e.target.style.display = 'none'}
+                    className="w-48 h-48 object-contain" // ✅ 300% (كانت 16)
                   />
-                  <p className="text-xs text-gray-600 mt-1">واتساب</p>
+                  <p className="text-xs text-center mt-2 text-cyan-600 font-bold">واتساب الدعم</p>
                 </div>
-                <div className="bg-white p-2 rounded-lg">
+                <div className="bg-white p-4 rounded-xl shadow-lg border-2 border-cyan-200">
                   <img 
                     src="/qrcodes/qr_facebook.png" 
                     alt="فيسبوك" 
-                    className="w-16 h-16 object-contain"
-                    onError={(e) => e.target.style.display = 'none'}
+                    className="w-48 h-48 object-contain" // ✅ 300% (كانت 16)
                   />
-                  <p className="text-xs text-gray-600 mt-1">فيسبوك</p>
+                  <p className="text-xs text-center mt-2 text-cyan-600 font-bold">صفحتنا على فيسبوك</p>
                 </div>
               </div>
             </div>
@@ -413,7 +424,7 @@ const ClientDashboard = () => {
                   <div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000;">
                     <div style="background:white;border-radius:12px;padding:24px;width:90%;max-width:400px;box-shadow:0 10px 25px rgba(0,0,0,0.2);">
                       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-                        <h3 style="font-weight:bold;color:#1e40af;margin:0;">تغيير كلمة المرور</h3>
+                        <h3 style="font-weight:bold;color:#0ea5e9;margin:0;">تغيير كلمة المرور</h3>
                         <button id="close-btn" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
                       </div>
                       <div style="space-y:16px;">
@@ -421,7 +432,7 @@ const ClientDashboard = () => {
                         <div><label style="display:block;margin-bottom:6px;font-weight:500;">الكلمة الجديدة</label><input id="new" type="password" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;" placeholder="أدخل الكلمة الجديدة" /></div>
                         <div><label style="display:block;margin-bottom:6px;font-weight:500;">تأكيد الكلمة الجديدة</label><input id="confirm" type="password" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;" placeholder="أعد إدخال الكلمة الجديدة" /></div>
                         <div style="display:flex;gap:10px;margin-top:20px;">
-                          <button id="save-btn" style="flex:1;background:#1e40af;color:white;border:none;padding:12px;border-radius:8px;font-weight:bold;">تأكيد التغيير</button>
+                          <button id="save-btn" style="flex:1;background:#0ea5e9;color:white;border:none;padding:12px;border-radius:8px;font-weight:bold;">تأكيد التغيير</button>
                           <button id="cancel-btn" style="flex:1;background:#e2e8f0;color:#4b5563;border:none;padding:12px;border-radius:8px;font-weight:bold;">إلغاء</button>
                         </div>
                       </div>
@@ -461,7 +472,7 @@ const ClientDashboard = () => {
                   }
                 };
               }}
-              className="text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center justify-center mx-auto"
+              className="text-cyan-400 hover:text-cyan-300 text-sm font-medium flex items-center justify-center mx-auto"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -471,7 +482,7 @@ const ClientDashboard = () => {
           </div>
           
           <div className="mt-6 text-gray-500 text-sm">
-            <p>© 2025 INFININET — جميع الحقوق محفوظة.</p>
+            <p>© 2025 INFININET — جميع الحقوق محفوظة. | واتساب: <span className="font-mono">011 223 4130</span></p>
           </div>
         </div>
       </footer>
@@ -479,4 +490,4 @@ const ClientDashboard = () => {
   );
 };
 
-export default ClientDashboard;
+export default ClientPage;
